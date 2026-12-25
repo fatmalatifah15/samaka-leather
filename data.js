@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SAMAKA — Curated Handcrafted Leather Goods Catalog Data
+   LAWURÉ — Curated Handcrafted Leather Goods Catalog Data
    ========================================================================== */
 
-window.SAMAKA_DATA = {
-  brandName: "SAMAKA",
+window.LAWURE_DATA = {
+  brandName: "LAWURÉ",
 
   categories: [
     {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAMAKA — Artisanal Leathercraft Marketplace & Ottil-Inspired PDP
+   LAWURÉ — Artisanal Leathercraft Marketplace & Ottil-Inspired PDP
    Design System & Responsive Stylesheet
    ========================================================================== */
 
@@ -332,7 +332,7 @@ a {
   color: var(--t-muted);
 }
 
-/* Ottil-Inspired Live SAMAKA Letters in Header Bag Button */
+/* Ottil-Inspired Live LAWURÉ Letters in Header Bag Button */
 .bag-letters {
   display: none;
   align-items: center;

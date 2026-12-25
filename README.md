@@ -1,4 +1,4 @@
-# SAMAKA — Marketplace Kerajinan Kulit Asli Nusantara
+# LAWURÉ — Marketplace Kerajinan Kulit Asli Nusantara
 
 Website e-commerce kerajinan kulit full-grain buatan tangan pengrajin Nusantara dengan:
 

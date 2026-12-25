@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAMAKA — Marketplace & Ottil-Inspired PDP Application Logic
+   LAWURÉ — Marketplace & Ottil-Inspired PDP Application Logic
    ========================================================================== */
 
 (function () {
@@ -27,8 +27,8 @@
     sort: "popular",
 
     // Cart & Wishlist
-    bag: loadJSON("samaka_bag_v1", []),
-    wishlist: loadJSON("samaka_wishlist_v1", []),
+    bag: loadJSON("lawure_bag_v1", []),
+    wishlist: loadJSON("lawure_wishlist_v1", []),
     lastRemoved: null,
     toastTimer: null,
     activeDrawer: null, // "bag" | "wishlist" | null
@@ -138,7 +138,7 @@
   }
 
   function getProductById(id) {
-    return window.SAMAKA_DATA.products.find((p) => p.id === id) || window.SAMAKA_DATA.products[0];
+    return window.LAWURE_DATA.products.find((p) => p.id === id) || window.LAWURE_DATA.products[0];
   }
 
   function getBagSubtotal() {
@@ -201,7 +201,7 @@
     const hash = window.location.hash;
     if (hash.startsWith("#produk/")) {
       const id = hash.replace("#produk/", "");
-      if (window.SAMAKA_DATA.products.some((p) => p.id === id)) {
+      if (window.LAWURE_DATA.products.some((p) => p.id === id)) {
         openProduct(id, false);
         return;
       }
@@ -213,10 +213,10 @@
   // Render Marketplace Static Sections (Categories & Workshops)
   // ==========================================================================
   function renderSignatureCategories() {
-    const categories = window.SAMAKA_DATA.categories;
+    const categories = window.LAWURE_DATA.categories;
     dom.categoryCardsGrid.innerHTML = categories
       .map((cat) => {
-        const count = window.SAMAKA_DATA.products.filter((p) => p.category === cat.id).length;
+        const count = window.LAWURE_DATA.products.filter((p) => p.category === cat.id).length;
         return `
           <button type="button" class="category-card" data-jump-cat="${cat.id}">
             <div class="category-card-img">
@@ -233,7 +233,7 @@
   }
 
   function renderWorkshops() {
-    dom.workshopsGrid.innerHTML = window.SAMAKA_DATA.workshops
+    dom.workshopsGrid.innerHTML = window.LAWURE_DATA.workshops
       .map(
         (w) => `
         <button type="button" class="workshop-pill" data-filter-workshop="${w.name}">
@@ -251,7 +251,7 @@
   function getFilteredProducts() {
     const q = state.search.trim().toLowerCase();
 
-    let list = window.SAMAKA_DATA.products.filter((p) => {
+    let list = window.LAWURE_DATA.products.filter((p) => {
       if (state.category !== "all" && p.category !== state.category) return false;
       if (state.onlySale && !p.originalPrice) return false;
       if (state.workshop !== "all" && p.workshop !== state.workshop) return false;
@@ -410,7 +410,7 @@
   }
 
   function getCategoryLabel(catId) {
-    const found = window.SAMAKA_DATA.categories.find((c) => c.id === catId);
+    const found = window.LAWURE_DATA.categories.find((c) => c.id === catId);
     return found ? found.label : catId;
   }
 
@@ -544,7 +544,7 @@
   }
 
   function renderPDPGlyphSwitcher(currentId) {
-    const glyphs = window.SAMAKA_DATA.signatureGlyphs;
+    const glyphs = window.LAWURE_DATA.signatureGlyphs;
     dom.pdpGlyphsRow.innerHTML = glyphs
       .map((g) => {
         const isCurrent = g.productId === currentId;
@@ -591,7 +591,7 @@
     }
 
     state.lastRemoved = null;
-    saveJSON("samaka_bag_v1", state.bag);
+    saveJSON("lawure_bag_v1", state.bag);
     renderBagUI();
     if (state.view === "product") updatePDPBuyRow();
     showToast(`${p.name} ditambahkan ke tas`);
@@ -605,7 +605,7 @@
       removeBagItem(key);
       return;
     }
-    saveJSON("samaka_bag_v1", state.bag);
+    saveJSON("lawure_bag_v1", state.bag);
     renderBagUI();
     if (state.view === "product") updatePDPBuyRow();
   }
@@ -615,7 +615,7 @@
     if (idx === -1) return;
     const [removed] = state.bag.splice(idx, 1);
     state.lastRemoved = { item: removed, index: idx };
-    saveJSON("samaka_bag_v1", state.bag);
+    saveJSON("lawure_bag_v1", state.bag);
     renderBagUI();
     if (state.view === "product") updatePDPBuyRow();
   }
@@ -625,7 +625,7 @@
     const { item, index } = state.lastRemoved;
     state.bag.splice(Math.min(index, state.bag.length), 0, item);
     state.lastRemoved = null;
-    saveJSON("samaka_bag_v1", state.bag);
+    saveJSON("lawure_bag_v1", state.bag);
     renderBagUI();
     if (state.view === "product") updatePDPBuyRow();
   }
@@ -640,7 +640,7 @@
       state.wishlist.push(productId);
       showToast(`${p.name} disimpan ke daftar favorit`, false);
     }
-    saveJSON("samaka_wishlist_v1", state.wishlist);
+    saveJSON("lawure_wishlist_v1", state.wishlist);
     renderWishlistUI();
     renderMarketplaceCatalog();
   }
@@ -1043,14 +1043,14 @@
 
     dom.checkoutForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const serial = "SMK-2026-" + String(Math.floor(1000 + Math.random() * 9000));
+      const serial = "LWR-2026-" + String(Math.floor(1000 + Math.random() * 9000));
       dom.coOrderCode.textContent = serial;
       dom.checkoutForm.hidden = true;
       dom.checkoutSuccess.hidden = false;
 
       state.bag = [];
       state.lastRemoved = null;
-      saveJSON("samaka_bag_v1", state.bag);
+      saveJSON("lawure_bag_v1", state.bag);
       renderBagUI();
       if (state.view === "product") updatePDPBuyRow();
     });
