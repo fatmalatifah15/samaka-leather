@@ -1,0 +1,2391 @@
+/* ==========================================================================
+   SAMAKA — Artisanal Leathercraft Marketplace & Ottil-Inspired PDP
+   Design System & Responsive Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Warm Parchment, Sandstone, Deep Espresso & Saddle Cognac */
+  --t-paper: #f8f5ef;
+  --t-wall: #efe8de;
+  --t-wall-deep: #e5dccf;
+  --t-surface: #fdfbf7;
+  --t-ink: #1f1511;
+  --t-ink-soft: #3a2a23;
+  --t-muted: #6e5c52;
+  --t-faint: #a49388;
+  --t-line: rgba(31, 21, 17, 0.14);
+  --t-line-strong: rgba(31, 21, 17, 0.28);
+
+  /* Accent — Rich Saddle Cognac (Warm Leather Analog of Ottil's Accent) */
+  --t-accent: #8f461e;
+  --t-accent-deep: #703515;
+  --t-accent-soft: rgba(143, 70, 30, 0.1);
+  --t-on-accent: #fdfaf5;
+  --t-on-ink: #f8f5ef;
+  --t-on-ink-soft: #c9bab0;
+  --t-shade: rgba(31, 21, 17, 0.45);
+
+  /* Marketplace Status Tokens */
+  --t-sale: #9e2a2b;
+  --t-success: #2a6041;
+  --t-star: #c27d2e;
+
+  /* Radii, Typography & Spacing */
+  --t-radius: 6px;
+  --t-radius-md: 12px;
+  --t-radius-lg: 18px;
+  --t-radius-pill: 9999px;
+
+  --t-font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --t-font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --t-header-h: 76px;
+  --t-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--t-paper);
+  color: var(--t-ink);
+  font-family: var(--t-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--t-paper);
+  color: var(--t-ink);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--t-accent);
+  outline-offset: 2px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 36px;
+  }
+}
+
+/* ==========================================================================
+   Announcement Bar (Atelier Sahel Inspired)
+   ========================================================================== */
+.announcement-bar {
+  background-color: var(--t-ink);
+  color: var(--t-on-ink-soft);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.announcement-dot {
+  opacity: 0.4;
+}
+
+/* ==========================================================================
+   Sticky Marketplace Header (Hybrid Marketplace + Ottil Cleanliness)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--t-wall);
+  border-bottom: 1px solid var(--t-line);
+  transition: box-shadow 0.25s var(--t-ease);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 6px 24px rgba(31, 21, 17, 0.06);
+}
+
+.header-main {
+  height: var(--t-header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Brand Logo */
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 6px 2px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  color: var(--t-accent);
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--t-font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--t-ink);
+}
+
+/* Marketplace Live Search Bar */
+.header-search {
+  flex: 1;
+  max-width: 520px;
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .header-search {
+    display: block;
+  }
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  width: 17px;
+  height: 17px;
+  color: var(--t-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 42px 0 42px;
+  background-color: var(--t-paper);
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius-pill);
+  font-size: 14px;
+  color: var(--t-ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: var(--t-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  background-color: var(--t-surface);
+  border-color: var(--t-accent);
+  box-shadow: 0 0 0 3px var(--t-accent-soft);
+}
+
+.search-clear {
+  position: absolute;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--t-muted);
+  font-size: 16px;
+}
+
+.search-clear:hover {
+  background-color: var(--t-wall-deep);
+  color: var(--t-ink);
+}
+
+/* Mobile Search Bar Row */
+.mobile-search-bar {
+  display: block;
+  padding: 0 20px 12px;
+}
+
+@media (min-width: 820px) {
+  .mobile-search-bar {
+    display: none;
+  }
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-action-btn {
+  position: relative;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: var(--t-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--t-ink);
+  transition: background-color 0.2s ease;
+}
+
+.icon-action-btn:hover {
+  background-color: rgba(31, 21, 17, 0.06);
+}
+
+.action-badge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: var(--t-radius-pill);
+  background-color: var(--t-accent);
+  color: var(--t-on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.action-badge.is-empty {
+  background-color: var(--t-wall-deep);
+  color: var(--t-muted);
+}
+
+/* Ottil-Inspired Live SAMAKA Letters in Header Bag Button */
+.bag-letters {
+  display: none;
+  align-items: center;
+  gap: 1.5px;
+  font-family: var(--t-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 640px) {
+  .bag-letters {
+    display: inline-flex;
+  }
+}
+
+.bag-letter {
+  color: var(--t-accent);
+  opacity: 0.24;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.bag-letter.is-lit {
+  opacity: 1;
+}
+
+/* Marketplace Sub-Nav Strip */
+.header-subnav {
+  background-color: var(--t-paper);
+  border-bottom: 1px solid var(--t-line);
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 10px;
+}
+
+.subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.subnav-link {
+  padding: 6px 14px;
+  border-radius: var(--t-radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--t-muted);
+  white-space: nowrap;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.subnav-link:hover {
+  color: var(--t-ink);
+  background-color: var(--t-wall);
+}
+
+.subnav-link.is-active {
+  color: var(--t-on-accent);
+  background-color: var(--t-ink);
+}
+
+.subnav-link.is-promo {
+  color: var(--t-sale);
+}
+
+.subnav-link.is-promo.is-active {
+  background-color: var(--t-sale);
+  color: #fff;
+}
+
+.subnav-meta {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--t-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 1080px) {
+  .subnav-meta {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   MARKETPLACE HOMEPAGE VIEW
+   ========================================================================== */
+
+/* Hero Section (Atelier Sahel + Tessera Carry Editorial Marketplace Hero) */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #d6c5b2;
+  min-height: 540px;
+  display: flex;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    min-height: 620px;
+  }
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: contrast(1.03) saturate(1.04);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(248, 245, 239, 0.82) 0%,
+      rgba(248, 245, 239, 0.32) 22%,
+      rgba(248, 245, 239, 0) 44%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(248, 245, 239, 0.92) 0%,
+      rgba(248, 245, 239, 0.68) 38%,
+      rgba(31, 21, 17, 0.1) 72%,
+      rgba(31, 21, 17, 0.22) 100%
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 42px 34px;
+  width: 100%;
+  gap: 36px;
+}
+
+.hero-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .hero-top-grid {
+    grid-template-columns: minmax(0, 460px) 1fr;
+    align-items: center;
+  }
+}
+
+.hero-eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+  margin: 0 0 12px;
+}
+
+.hero-copy {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--t-ink-soft);
+  max-width: 400px;
+  margin: 0 0 24px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-primary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: var(--t-radius-pill);
+  background-color: var(--t-ink);
+  color: var(--t-on-ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s var(--t-ease), background-color 0.2s ease;
+}
+
+.btn-primary-pill:hover {
+  background-color: var(--t-accent);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--t-radius-pill);
+  background-color: rgba(248, 245, 239, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--t-line-strong);
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary-pill:hover {
+  background-color: var(--t-surface);
+  border-color: var(--t-ink);
+}
+
+/* Interactive Hotspot Card on Hero (Atelier Sahel Signature) */
+.hero-hotspot-area {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 960px) {
+  .hero-hotspot-area {
+    justify-content: flex-end;
+    padding-right: 4%;
+    padding-top: 36px;
+  }
+}
+
+.hero-hotspot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  group: true;
+}
+
+.hotspot-pulse {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  animation: pulseRing 2.4s infinite;
+}
+
+.hotspot-pulse::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(143, 70, 30, 0.45);
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.14); opacity: 0.85; }
+}
+
+.hotspot-card {
+  background: rgba(253, 251, 247, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(31, 21, 17, 0.12);
+  border-radius: 12px;
+  padding: 13px 18px;
+  min-width: 245px;
+  box-shadow: 0 14px 32px rgba(31, 21, 17, 0.14);
+  transition: transform 0.2s var(--t-ease), box-shadow 0.2s ease;
+}
+
+.hero-hotspot-btn:hover .hotspot-card {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(31, 21, 17, 0.2);
+}
+
+.hotspot-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hotspot-title {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--t-ink);
+}
+
+.hotspot-price {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--t-accent);
+}
+
+.hotspot-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--t-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Hero Giant Editorial Headline */
+.hero-headline {
+  font-family: var(--t-font-serif);
+  font-weight: 500;
+  font-size: clamp(40px, 6.2vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--t-ink);
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(248, 245, 239, 0.55);
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: #4f2612;
+}
+
+/* Trust Value Strip (4 Columns) */
+.trust-strip {
+  background-color: var(--t-surface);
+  border-bottom: 1px solid var(--t-line);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 900px) {
+  .trust-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+  border-bottom: 1px solid var(--t-line);
+  border-right: 1px solid var(--t-line);
+}
+
+.trust-item:nth-child(2n) {
+  border-right: none;
+}
+
+@media (min-width: 900px) {
+  .trust-item {
+    border-bottom: none;
+    border-right: 1px solid var(--t-line);
+    padding: 22px 24px;
+  }
+  .trust-item:nth-child(2n) {
+    border-right: 1px solid var(--t-line);
+  }
+  .trust-item:last-child {
+    border-right: none;
+  }
+}
+
+.trust-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--t-wall);
+  color: var(--t-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.trust-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--t-ink);
+  margin: 0;
+}
+
+.trust-desc {
+  font-size: 12.5px;
+  color: var(--t-muted);
+  margin: 2px 0 0;
+}
+
+/* ==========================================================================
+   Signature Categories Strip (Tessera Carry Inspired)
+   ========================================================================== */
+.categories-section {
+  padding-block: 52px 24px;
+}
+
+.section-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+  margin: 0 0 8px;
+}
+
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-title-serif {
+  font-family: var(--t-font-serif);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--t-ink);
+}
+
+.section-title-serif em {
+  font-style: italic;
+  color: var(--t-accent);
+}
+
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .category-cards-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+}
+
+.category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--t-wall);
+  border-radius: var(--t-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--t-line);
+  text-align: left;
+  transition: transform 0.25s var(--t-ease), border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--t-accent);
+  box-shadow: 0 14px 28px rgba(31, 21, 17, 0.08);
+}
+
+.category-card-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--t-wall-deep);
+}
+
+.category-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--t-ease);
+}
+
+.category-card:hover .category-card-img img {
+  transform: scale(1.06);
+}
+
+.category-card-body {
+  padding: 13px 14px 15px;
+  background-color: var(--t-surface);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.category-card-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t-ink);
+}
+
+.category-card-count {
+  font-size: 12px;
+  color: var(--t-muted);
+}
+
+/* ==========================================================================
+   Marketplace Catalog Section (Filters, Sort & Product Grid)
+   ========================================================================== */
+.catalog-section {
+  padding-block: 42px 72px;
+}
+
+/* Filter & Sort Bar */
+.marketplace-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px;
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius-md);
+  margin-bottom: 28px;
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--t-muted);
+  margin-right: 4px;
+}
+
+.pill-btn {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--t-radius-pill);
+  border: 1px solid var(--t-line-strong);
+  background-color: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--t-ink-soft);
+  transition: all 0.18s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--t-ink);
+  color: var(--t-ink);
+}
+
+.pill-btn.is-active {
+  background-color: var(--t-ink);
+  border-color: var(--t-ink);
+  color: var(--t-on-ink);
+}
+
+.pill-btn.is-sale-toggle.is-active {
+  background-color: var(--t-sale);
+  border-color: var(--t-sale);
+  color: #fff;
+}
+
+/* Color Filter Swatches */
+.swatch-filter-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.swatch-filter-btn span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 21, 17, 0.2);
+}
+
+.swatch-filter-btn:hover {
+  transform: scale(1.12);
+}
+
+.swatch-filter-btn.is-active {
+  border-color: var(--t-ink);
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.results-count {
+  font-size: 13.5px;
+  color: var(--t-muted);
+}
+
+.sort-select {
+  height: 38px;
+  padding: 0 32px 0 14px;
+  border-radius: var(--t-radius);
+  border: 1px solid var(--t-line-strong);
+  background-color: var(--t-paper);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--t-ink);
+  cursor: pointer;
+}
+
+.active-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--t-line);
+  font-size: 13px;
+}
+
+.reset-filter-btn {
+  color: var(--t-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  underline-offset: 4px;
+}
+
+/* Marketplace Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 24px 20px;
+}
+
+@media (min-width: 580px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Marketplace Product Card */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius-md);
+  overflow: hidden;
+  transition: transform 0.25s var(--t-ease), box-shadow 0.25s ease, border-color 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(31, 21, 17, 0.09);
+  border-color: var(--t-line-strong);
+}
+
+.product-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3.6;
+  background-color: var(--t-wall);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.product-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--t-ease);
+}
+
+.product-card:hover .product-card-media img {
+  transform: scale(1.05);
+}
+
+.card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: var(--t-radius-pill);
+  background-color: rgba(253, 251, 247, 0.92);
+  backdrop-filter: blur(6px);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--t-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--t-accent);
+}
+
+.card-badge.is-sale {
+  background-color: var(--t-sale);
+  color: #fff;
+}
+
+.card-badge.is-sale::before {
+  background-color: #fff;
+}
+
+.card-wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(253, 251, 247, 0.9);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  color: var(--t-ink);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-wishlist-btn:hover {
+  transform: scale(1.08);
+  background-color: #fff;
+}
+
+.card-wishlist-btn.is-liked {
+  color: var(--t-sale);
+}
+
+.card-quick-view {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s var(--t-ease);
+}
+
+.product-card:hover .card-quick-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-quick-pill {
+  padding: 7px 14px;
+  border-radius: var(--t-radius-pill);
+  background: rgba(31, 21, 17, 0.85);
+  backdrop-filter: blur(6px);
+  color: var(--t-on-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.product-card-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--t-muted);
+}
+
+.card-workshop {
+  font-weight: 500;
+  color: var(--t-accent);
+}
+
+.card-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.star-icon {
+  color: var(--t-star);
+}
+
+.card-title-btn {
+  text-align: left;
+  font-family: var(--t-font-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--t-ink);
+}
+
+.card-title-btn:hover {
+  color: var(--t-accent);
+}
+
+.card-spec {
+  font-size: 13px;
+  color: var(--t-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.card-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 21, 17, 0.22);
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--t-line);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-price-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-old-price {
+  font-size: 12px;
+  color: var(--t-faint);
+  text-decoration: line-through;
+}
+
+.card-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+
+.card-add-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: var(--t-radius);
+  background-color: var(--t-wall);
+  color: var(--t-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.card-add-btn:hover {
+  background-color: var(--t-accent);
+  color: var(--t-on-accent);
+}
+
+/* Empty Search State */
+.catalog-empty {
+  text-align: center;
+  padding: 64px 20px;
+  background-color: var(--t-surface);
+  border: 1px dashed var(--t-line-strong);
+  border-radius: var(--t-radius-md);
+}
+
+.catalog-empty h3 {
+  font-family: var(--t-font-serif);
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.catalog-empty p {
+  color: var(--t-muted);
+  margin: 0 0 20px;
+}
+
+/* ==========================================================================
+   Editorial Material Language & Bench Log Section (Tessera + Atelier Sahel)
+   ========================================================================== */
+.editorial-section {
+  padding-block: 24px 72px;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 960px) {
+  .editorial-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.bench-log-card {
+  background-color: var(--t-ink);
+  color: var(--t-on-ink);
+  border-radius: var(--t-radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .bench-log-card {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.bench-log-copy {
+  padding: 34px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.bench-log-kicker {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d69c6c;
+  margin: 0 0 10px;
+}
+
+.bench-log-title {
+  font-family: var(--t-font-serif);
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 500;
+  line-height: 1.06;
+  margin: 0 0 14px;
+}
+
+.bench-log-title em {
+  font-style: italic;
+  color: #e2b896;
+}
+
+.bench-log-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--t-on-ink-soft);
+  margin: 0;
+}
+
+.bench-log-img {
+  min-height: 240px;
+}
+
+.bench-log-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.material-card {
+  background-color: var(--t-wall);
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius-lg);
+  padding: 34px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.material-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--t-line);
+}
+
+.stat-value {
+  font-family: var(--t-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--t-ink);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 12.5px;
+  color: var(--t-muted);
+  margin-top: 4px;
+}
+
+/* Artisan Workshops Bar (Borderland "Our Brands" Inspired) */
+.workshops-section {
+  background-color: var(--t-wall);
+  border-top: 1px solid var(--t-line);
+  padding-block: 52px;
+}
+
+.workshops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .workshops-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.workshop-pill {
+  padding: 18px 16px;
+  border-radius: var(--t-radius-md);
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-line);
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.workshop-pill:hover {
+  border-color: var(--t-accent);
+  transform: translateY(-2px);
+}
+
+.workshop-name {
+  font-family: var(--t-font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--t-ink);
+  display: block;
+}
+
+.workshop-city {
+  font-size: 12px;
+  color: var(--t-muted);
+  display: block;
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   OTTIL-INSPIRED PRODUCT DETAIL PAGE (<main data-view="product">)
+   Faithfully matches Ottil's 11fr/9fr sticky split grid, typography,
+   underline-tab variant picker, qty stepper + full-width CTA, native
+   <details> accordions, and bottom geometric silhouette switcher.
+   ========================================================================== */
+.pdp-view {
+  background-color: var(--t-paper);
+}
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1000px) {
+  .pdp-grid {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    align-items: start;
+  }
+}
+
+/* Left Column: Sticky Full-Height Studio Media (55% on Desktop, 1:1 on Mobile) */
+.pdp-media-col {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--t-wall);
+}
+
+@media (min-width: 1000px) {
+  .pdp-media-col {
+    position: sticky;
+    top: var(--t-header-h);
+    height: calc(100dvh - var(--t-header-h));
+    max-height: 1000px;
+    min-height: 520px;
+  }
+}
+
+.pdp-hero-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.pdp-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 50%;
+  transition: opacity 0.35s var(--t-ease), transform 0.6s var(--t-ease), filter 0.35s ease;
+}
+
+@media (max-width: 999px) {
+  .pdp-hero-img {
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+}
+
+/* Subtle Studio Serial / Edition Tag on Left Image */
+.pdp-studio-tag {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  padding: 8px 14px;
+  border-radius: var(--t-radius-pill);
+  background: rgba(248, 245, 239, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(31, 21, 17, 0.1);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--t-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdp-studio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Right Column: Ottil Editorial Info Stack (45%) */
+.pdp-info-col {
+  padding: 32px 20px 80px;
+}
+
+@media (min-width: 760px) {
+  .pdp-info-col {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .pdp-info-col {
+    padding-top: 56px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .pdp-info-col {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+/* 1. Back Button (Exact Ottil ← All five pattern) */
+.pdp-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--t-ink);
+  transition: opacity 0.2s ease;
+}
+
+.pdp-back-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* 2. Giant Tight-Tracked Display Title & Subtitle */
+.pdp-title {
+  font-family: var(--t-font-display);
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--t-ink);
+  margin: 22px 0 0;
+  outline: none;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .pdp-title {
+    font-size: 62px;
+  }
+}
+
+.pdp-subtitle {
+  margin: 12px 0 0;
+  font-size: 17px;
+  color: var(--t-muted);
+}
+
+.pdp-meta-inline {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13.5px;
+  color: var(--t-muted);
+}
+
+.pdp-meta-sep {
+  opacity: 0.4;
+}
+
+/* 3. Concise Editorial Lead Copy */
+.pdp-lead {
+  margin: 24px 0 0;
+  max-width: 460px;
+  font-size: 18.5px;
+  line-height: 1.48;
+  color: var(--t-ink-soft);
+}
+
+/* 4. Size / Edition Underline-Tab Selector (Exact Ottil aria-pressed underline) */
+.pdp-variant-group {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.pdp-size-btn {
+  min-height: 44px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+  font-size: 17px;
+  color: var(--t-ink);
+  opacity: 0.6;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.pdp-size-btn:hover {
+  opacity: 1;
+}
+
+.pdp-size-btn[aria-pressed="true"] {
+  border-bottom-color: currentColor;
+  opacity: 1;
+  font-weight: 500;
+}
+
+.pdp-size-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal Leather Finish / Color Picker */
+.pdp-color-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.pdp-color-label {
+  font-size: 14px;
+  color: var(--t-muted);
+}
+
+.pdp-color-label strong {
+  color: var(--t-ink);
+  font-weight: 500;
+}
+
+.pdp-color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdp-color-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 3px;
+  border: 2px solid transparent;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.pdp-color-btn span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 21, 17, 0.2);
+}
+
+.pdp-color-btn[aria-pressed="true"] {
+  border-color: var(--t-ink);
+  transform: scale(1.08);
+}
+
+/* 5. Quantity Stepper + Primary CTA Row (Exact Ottil Proportion) */
+.pdp-buy-row {
+  margin-top: 28px;
+  display: flex;
+  max-width: 480px;
+  gap: 16px;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--t-wall);
+  border-radius: var(--t-radius);
+  padding-inline: 2px;
+}
+
+.qty-btn {
+  width: 44px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--t-ink);
+  transition: opacity 0.15s ease;
+}
+
+.qty-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.qty-count {
+  width: 28px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-add-btn {
+  flex: 1;
+  height: 56px;
+  padding-inline: 22px;
+  border-radius: var(--t-radius);
+  background-color: var(--t-accent);
+  color: var(--t-on-accent);
+  font-size: 16.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.pdp-add-btn:hover {
+  background-color: var(--t-accent-deep);
+}
+
+.pdp-add-btn:active {
+  transform: scale(0.99);
+}
+
+/* 6. Dynamic Free-Delivery Line */
+.pdp-ship-note {
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: var(--t-muted);
+}
+
+.pdp-ship-note.is-free {
+  color: var(--t-success);
+  font-weight: 500;
+}
+
+/* 7. Three Native <details> Accordions (Exact Ottil Hairline + Rotating Plus) */
+.pdp-accordions {
+  margin-top: 48px;
+  max-width: 520px;
+}
+
+.pdp-details {
+  border-top: 1px solid var(--t-line);
+}
+
+.pdp-details:last-child {
+  border-bottom: 1px solid var(--t-line);
+}
+
+.pdp-summary {
+  list-style: none;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--t-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pdp-summary::-webkit-details-marker {
+  display: none;
+}
+
+.pdp-plus-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--t-ease);
+}
+
+.pdp-details[open] .pdp-plus-icon {
+  transform: rotate(45deg);
+}
+
+.pdp-details-body {
+  padding: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--t-ink-soft);
+}
+
+.pdp-details-body p {
+  margin: 0;
+}
+
+.pdp-details-body p + p {
+  margin-top: 10px;
+}
+
+.pdp-spec-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14.5px;
+}
+
+.pdp-spec-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--t-line);
+}
+
+.pdp-spec-list span:first-child {
+  color: var(--t-muted);
+}
+
+/* 8. "Koleksi Ikonik Lainnya" Geometric Silhouette Switcher (Ottil's "The other letters") */
+.pdp-other-section {
+  margin-top: 40px;
+  max-width: 520px;
+  border-top: 1px solid var(--t-line);
+  padding-top: 28px;
+}
+
+.pdp-other-heading {
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--t-ink);
+}
+
+.pdp-other-sub {
+  font-size: 13.5px;
+  color: var(--t-muted);
+  margin: 4px 0 0;
+}
+
+.pdp-glyphs-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 500px) {
+  .pdp-glyphs-row {
+    gap: 26px;
+  }
+}
+
+.pdp-glyph-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--t-faint);
+  transition: color 0.2s ease, transform 0.2s var(--t-ease);
+}
+
+.pdp-glyph-btn:hover {
+  color: var(--t-ink);
+  transform: translateY(-3px);
+}
+
+.pdp-glyph-btn[aria-current="true"] {
+  color: var(--t-accent);
+}
+
+.pdp-glyph-svg {
+  height: 56px;
+  width: auto;
+}
+
+.pdp-glyph-name {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Ottil-Inspired Bottom Toast Notification
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 24px);
+  z-index: 60;
+  background-color: var(--t-ink);
+  color: var(--t-on-ink);
+  border-radius: var(--t-radius-pill);
+  padding: 12px 14px 12px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 16px 38px rgba(31, 21, 17, 0.28);
+  font-size: 14.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s var(--t-ease), transform 0.24s var(--t-ease);
+  max-width: calc(100vw - 32px);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.toast-action {
+  padding: 6px 14px;
+  border-radius: var(--t-radius-pill);
+  background-color: var(--t-accent);
+  color: var(--t-on-accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toast-action:hover {
+  background-color: #a65427;
+}
+
+/* ==========================================================================
+   Ottil-Inspired Slide-Over Bag Drawer & Wishlist Drawer
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: var(--t-shade);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 75;
+  width: min(460px, 100vw);
+  background-color: var(--t-paper);
+  color: var(--t-ink);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.32s var(--t-ease);
+  box-shadow: -12px 0 40px rgba(31, 21, 17, 0.18);
+}
+
+.drawer-panel.is-open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 24px 26px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--t-line);
+}
+
+.drawer-title {
+  font-family: var(--t-font-display);
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.drawer-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--t-ink);
+}
+
+.drawer-close:hover {
+  background-color: var(--t-wall);
+}
+
+/* Ottil Wordmark Progress Inside Bag */
+.bag-progress-box {
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--t-line);
+  background-color: var(--t-surface);
+}
+
+.bag-wordmark-big {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--t-font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.bag-wordmark-big span {
+  color: var(--t-accent);
+  opacity: 0.2;
+  transition: opacity 0.25s ease;
+}
+
+.bag-wordmark-big span.is-lit {
+  opacity: 1;
+}
+
+.bag-progress-text {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--t-muted);
+}
+
+.bag-undo-bar {
+  margin: 12px 26px 0;
+  padding: 10px 14px;
+  border-radius: var(--t-radius);
+  background-color: var(--t-wall);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.bag-undo-btn {
+  font-weight: 600;
+  color: var(--t-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 26px;
+}
+
+.drawer-empty {
+  text-align: center;
+  padding: 56px 16px;
+  color: var(--t-muted);
+}
+
+.drawer-empty p {
+  margin: 0 0 18px;
+}
+
+.bag-item {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--t-line);
+}
+
+.bag-item-thumb {
+  width: 74px;
+  height: 74px;
+  border-radius: var(--t-radius);
+  overflow: hidden;
+  background-color: var(--t-wall);
+}
+
+.bag-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bag-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.bag-item-name {
+  font-weight: 600;
+  font-size: 15.5px;
+}
+
+.bag-item-price {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.bag-item-variant {
+  font-size: 13px;
+  color: var(--t-muted);
+  margin-top: 2px;
+}
+
+.bag-item-controls {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bag-mini-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.bag-mini-qty button {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background-color: var(--t-wall);
+  display: grid;
+  place-items: center;
+}
+
+.bag-remove-btn {
+  font-size: 13px;
+  color: var(--t-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bag-remove-btn:hover {
+  color: var(--t-sale);
+}
+
+.drawer-footer {
+  padding: 20px 26px 26px;
+  border-top: 1px solid var(--t-line);
+  background-color: var(--t-surface);
+}
+
+.bag-summary-rows {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.bag-summary-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--t-ink-soft);
+}
+
+.bag-summary-row.is-bonus {
+  color: var(--t-success);
+  font-weight: 500;
+}
+
+.bag-ship-hint {
+  font-size: 13.5px;
+  color: var(--t-muted);
+  margin-top: 4px;
+}
+
+.bag-total-row {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--t-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--t-font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.bag-checkout-btn {
+  margin-top: 18px;
+  width: 100%;
+  height: 54px;
+  padding-inline: 22px;
+  border-radius: var(--t-radius);
+  background-color: var(--t-accent);
+  color: var(--t-on-accent);
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.2s ease;
+}
+
+.bag-checkout-btn:hover {
+  background-color: var(--t-accent-deep);
+}
+
+.bag-checkout-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Checkout Modal
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(31, 21, 17, 0.56);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: min(520px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background-color: var(--t-paper);
+  border-radius: var(--t-radius-md);
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(31, 21, 17, 0.28);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-title {
+  font-family: var(--t-font-display);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t-ink-soft);
+}
+
+.form-field input,
+.form-field select {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--t-radius);
+  border: 1px solid var(--t-line-strong);
+  background-color: var(--t-surface);
+  font-size: 14.5px;
+}
+
+.order-success-box {
+  text-align: center;
+  padding: 16px 8px;
+}
+
+.success-check {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background-color: rgba(42, 96, 65, 0.14);
+  color: var(--t-success);
+  display: grid;
+  place-items: center;
+}
+
+.order-code {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: var(--t-radius-pill);
+  background-color: var(--t-wall);
+  font-family: var(--t-font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   Monumental Espresso Footer (Ottil Giant Wordmark + Tessera Carry Elegance)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--t-ink);
+  color: var(--t-on-ink);
+  padding-top: 64px;
+  overflow: hidden;
+}
+
+.footer-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(248, 245, 239, 0.12);
+}
+
+@media (min-width: 768px) {
+  .footer-info-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px;
+  }
+}
+
+.footer-col-title {
+  font-family: var(--t-font-display);
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  color: var(--t-on-ink);
+}
+
+.footer-col-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--t-on-ink-soft);
+  margin: 0;
+}
+
+.footer-wordmark-wrap {
+  padding-top: 32px;
+  padding-inline: 12px;
+  user-select: none;
+}
+
+.footer-giant-wordmark {
+  width: 100%;
+  height: auto;
+  display: block;
+  fill: var(--t-wall);
+}
+
+.footer-bottom-bar {
+  padding-block: 18px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--t-on-ink-soft);
+  opacity: 0.8;
+}

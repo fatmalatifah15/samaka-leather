@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMAKA — Marketplace Kerajinan Kulit Asli Nusantara</title>
+  <meta name="description" content="Marketplace kerajinan kulit nabati full-grain buatan tangan pengrajin Nusantara. Tas weekender, tote, boots, dompet, dan ikat pinggang bergaransi perbaikan seumur hidup.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Top Announcement Bar (Atelier Sahel Inspired) -->
+  <div class="announcement-bar" role="region" aria-label="Informasi promo dan garansi">
+    <span>Gratis ongkir seluruh Indonesia di atas Rp 1.500.000</span>
+    <span class="announcement-dot" aria-hidden="true">•</span>
+    <span>Garansi perbaikan jahitan seumur hidup di meja bengkel yang sama</span>
+    <span class="announcement-dot" aria-hidden="true">•</span>
+    <span>100% Full-Grain Vegetable-Tanned Leather</span>
+  </div>
+
+  <!-- Sticky Marketplace Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-main">
+      <!-- Brand Wordmark -->
+      <button type="button" class="brand-btn" data-act="go-home" aria-label="SAMAKA Beranda">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="30" height="30" rx="8" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M11 23C11 16.5 14.5 12 18 12C21.5 12 25 16.5 25 23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="18" cy="22.5" r="2.6" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark">SAMAKA</span>
+      </button>
+
+      <!-- Desktop Live Search Bar -->
+      <div class="header-search" role="search">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"/>
+            <path d="M20 20L16.4 16.4" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input-desktop"
+            class="search-input"
+            placeholder="Cari tas weekender, boots, dompet, atau bengkel (Garut, Jogja)..."
+            autocomplete="off"
+            aria-label="Cari produk kerajinan kulit"
+          >
+          <button type="button" class="search-clear" id="search-clear-desktop" hidden aria-label="Hapus pencarian">×</button>
+        </div>
+      </div>
+
+      <!-- Header Actions (Wishlist + Ottil-Inspired Live Bag Button) -->
+      <div class="header-actions">
+        <button type="button" class="icon-action-btn" data-act="open-wishlist" aria-label="Buka daftar simpan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 20.4s-7.5-4.8-9.5-9.2C1.1 8 3 4.8 6.4 4.5c2-.2 3.8.8 5.6 2.8 1.8-2 3.6-3 5.6-2.8 3.4.3 5.3 3.5 3.9 6.7-2 4.4-9.5 9.2-9.5 9.2z"/>
+          </svg>
+          <span class="action-badge is-empty" id="wishlist-count">0</span>
+        </button>
+
+        <button type="button" class="icon-action-btn" data-act="open-bag" aria-label="Buka tas belanja">
+          <span>Tas</span>
+          <span class="bag-letters" id="header-bag-letters" aria-hidden="true">
+            <span class="bag-letter" data-letter="0">S</span>
+            <span class="bag-letter" data-letter="1">A</span>
+            <span class="bag-letter" data-letter="2">M</span>
+            <span class="bag-letter" data-letter="3">A</span>
+            <span class="bag-letter" data-letter="4">K</span>
+            <span class="bag-letter" data-letter="5">A</span>
+          </span>
+          <span class="action-badge is-empty" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Input -->
+    <div class="mobile-search-bar" role="search">
+      <div class="search-input-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"/>
+          <path d="M20 20L16.4 16.4" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="search-input-mobile"
+          class="search-input"
+          placeholder="Cari tas, boots, dompet, bengkel..."
+          autocomplete="off"
+          aria-label="Cari produk kerajinan kulit"
+        >
+      </div>
+    </div>
+
+    <!-- Marketplace Category Quick-Nav Strip -->
+    <nav class="header-subnav" id="marketplace-subnav" aria-label="Kategori produk">
+      <div class="container subnav-inner">
+        <div class="subnav-links" id="subnav-category-links">
+          <button type="button" class="subnav-link is-active" data-cat="all">Semua Koleksi</button>
+          <button type="button" class="subnav-link" data-cat="travel">Tas &amp; Travel</button>
+          <button type="button" class="subnav-link" data-cat="tote">Tote &amp; Clutch</button>
+          <button type="button" class="subnav-link" data-cat="boots">Sepatu &amp; Boots</button>
+          <button type="button" class="subnav-link" data-cat="small">Dompet &amp; Kecil</button>
+          <button type="button" class="subnav-link" data-cat="belt">Ikat Pinggang</button>
+          <button type="button" class="subnav-link is-promo" data-promo-nav="true">Promo &amp; Sale</button>
+        </div>
+        <div class="subnav-meta">
+          <span>5 Bengkel Kurasi Nusantara</span>
+          <span>•</span>
+          <span>12 Karya Edisi Terbatas</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================================================================
+       VIEW 1: MARKETPLACE HOMEPAGE
+       ====================================================================== -->
+  <main data-view="marketplace" id="view-marketplace">
+    <!-- Editorial Marketplace Hero Banner -->
+    <section class="hero-section" aria-label="Koleksi unggulan SAMAKA">
+      <div class="hero-bg">
+        <img src="./assets/hero-weekender.jpg" alt="Tas perjalanan Erg Weekender kulit nabati cognac buatan tangan di atas alas batu pasir">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-top-grid">
+          <div>
+            <p class="hero-eyebrow">Kerajinan Kulit Nusantara • Edisi 07 (60 Buah)</p>
+            <p class="hero-copy">
+              Tas, sepatu boots, dompet, dan sabuk yang dipotong serta dijahit tangan dengan teknik
+              <em>saddle-stitch</em> oleh pengrajin terpilih. Setiap halaman produk mencantumkan siapa
+              yang membuatnya dan berapa jam waktu pengerjaannya.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#katalog" class="btn-primary-pill">
+                <span>Jelajahi Marketplace</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" class="btn-secondary-pill" data-act="open-product" data-product-id="erg-weekender">
+                Lihat Detail Erg Weekender
+              </button>
+            </div>
+          </div>
+
+          <!-- Atelier Sahel Inspired Interactive Hotspot -->
+          <div class="hero-hotspot-area">
+            <button type="button" class="hero-hotspot-btn" data-act="open-product" data-product-id="erg-weekender">
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-card">
+                <span class="hotspot-row">
+                  <span class="hotspot-title">Erg Weekender</span>
+                  <span class="hotspot-price tabular-nums">Rp 3.850.000</span>
+                </span>
+                <span class="hotspot-meta">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                  </svg>
+                  <span>31 jam 40 mnt • Kang Hasan, Bengkel Garut</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <h1 class="hero-headline">
+          Tiga puluh satu jam, <em>satu pasang tangan.</em>
+        </h1>
+      </div>
+    </section>
+
+    <!-- 4-Column Marketplace Trust & Craftsmanship Bar -->
+    <section class="trust-strip" aria-label="Jaminan kualitas SAMAKA">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="trust-title">Perbaikan seumur hidup</p>
+            <p class="trust-desc">Kembali ke meja bengkel yang sama</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M20 7L10 17l-5-5"/>
+              <path d="M3 21h18"/>
+            </svg>
+          </div>
+          <div>
+            <p class="trust-title">Ditandatangani &amp; bernomor</p>
+            <p class="trust-desc">Kartu pengrajin di dalam tiap karya</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="2" y="7" width="15" height="10" rx="2"/>
+              <path d="M17 10h3l2 3v4h-5"/>
+              <circle cx="6.5" cy="18.5" r="2"/>
+              <circle cx="18.5" cy="18.5" r="2"/>
+            </svg>
+          </div>
+          <div>
+            <p class="trust-title">Dikirim dalam 2–4 hari</p>
+            <p class="trust-desc">Asuransi penuh &amp; nomor resi terlacak</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 2l7 4v6c0 5-3.5 8.8-7 10-3.5-1.2-7-5-7-10V6l7-4z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="trust-title">100% Kulit Nabati Asli</p>
+            <p class="trust-desc">Full-grain patina alami makin indah</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Categories (Tessera Carry Inspired) -->
+    <section class="categories-section container" aria-label="Kategori unggulan">
+      <p class="section-kicker">Bentuk Ikonik • Pilihan Kategori</p>
+      <div class="section-heading-row">
+        <h2 class="section-title-serif">Bentuk yang <em>bertahan lintas waktu.</em></h2>
+      </div>
+      <div class="category-cards-grid" id="category-cards-grid"></div>
+    </section>
+
+    <!-- Marketplace Product Catalog Section -->
+    <section class="catalog-section container" id="katalog" aria-label="Katalog marketplace kerajinan kulit">
+      <p class="section-kicker">Katalog Marketplace • Edisi Terbatas 60 Buah</p>
+      <div class="section-heading-row">
+        <h2 class="section-title-serif">Dibuat dalam batch <em>enam puluh.</em></h2>
+      </div>
+
+      <!-- Marketplace Filter & Sort Toolbar -->
+      <div class="marketplace-toolbar">
+        <div class="toolbar-row">
+          <div class="filter-group" id="category-pills" role="group" aria-label="Filter kategori">
+            <span class="filter-label">Kategori</span>
+            <button type="button" class="pill-btn is-active" data-cat="all">Semua</button>
+            <button type="button" class="pill-btn" data-cat="travel">Tas &amp; Travel</button>
+            <button type="button" class="pill-btn" data-cat="tote">Tote &amp; Clutch</button>
+            <button type="button" class="pill-btn" data-cat="boots">Sepatu &amp; Boots</button>
+            <button type="button" class="pill-btn" data-cat="small">Dompet</button>
+            <button type="button" class="pill-btn" data-cat="belt">Sabuk</button>
+          </div>
+
+          <div class="sort-controls">
+            <span class="results-count tabular-nums" id="results-count">12 produk</span>
+            <label for="sort-select" class="sr-only">Urutkan produk</label>
+            <select id="sort-select" class="sort-select">
+              <option value="popular">Urutkan: Paling Populer</option>
+              <option value="bestseller">Urutkan: Terlaris</option>
+              <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+              <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+              <option value="rating">Rating Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="filter-group" id="price-pills" role="group" aria-label="Filter rentang harga">
+            <span class="filter-label">Harga</span>
+            <button type="button" class="pill-btn is-active" data-price="all">Semua</button>
+            <button type="button" class="pill-btn" data-price="under-1m">&lt; Rp 1 Juta</button>
+            <button type="button" class="pill-btn" data-price="1m-3m">Rp 1 – 3 Juta</button>
+            <button type="button" class="pill-btn" data-price="over-3m">&gt; Rp 3 Juta</button>
+            <button type="button" class="pill-btn is-sale-toggle" id="sale-filter-btn" aria-pressed="false">Hanya Promo</button>
+          </div>
+
+          <div class="filter-group" id="color-filter-group" role="group" aria-label="Filter warna kulit">
+            <span class="filter-label">Warna Kulit</span>
+            <button type="button" class="pill-btn is-active" data-color="all">Semua</button>
+            <button type="button" class="swatch-filter-btn" data-color="Cognac" title="Cognac" aria-label="Warna Cognac"><span style="background:#9d5025"></span></button>
+            <button type="button" class="swatch-filter-btn" data-color="Tobacco" title="Tobacco" aria-label="Warna Tobacco"><span style="background:#5c341d"></span></button>
+            <button type="button" class="swatch-filter-btn" data-color="Espresso" title="Espresso" aria-label="Warna Espresso"><span style="background:#332018"></span></button>
+            <button type="button" class="swatch-filter-btn" data-color="Saddle Tan" title="Saddle Tan" aria-label="Warna Saddle Tan"><span style="background:#c17d42"></span></button>
+            <button type="button" class="swatch-filter-btn" data-color="Noir" title="Noir" aria-label="Warna Noir"><span style="background:#1c1b1a"></span></button>
+          </div>
+        </div>
+
+        <div class="active-filters-bar" id="active-filters-bar" hidden>
+          <span id="active-filters-summary"></span>
+          <button type="button" class="reset-filter-btn" id="reset-filters-btn">Atur ulang filter</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+      <!-- Empty State -->
+      <div class="catalog-empty" id="catalog-empty" hidden>
+        <h3>Tidak ada karya yang cocok</h3>
+        <p>Coba ubah kata kunci pencarian, kategori, atau rentang harga untuk melihat koleksi kerajinan kulit lainnya.</p>
+        <button type="button" class="btn-primary-pill" id="empty-reset-btn">Tampilkan Semua Produk</button>
+      </div>
+    </section>
+
+    <!-- Editorial Craftsmanship Section (Atelier Sahel Bench Log + Tessera Material Language) -->
+    <section class="editorial-section container" aria-label="Cerita bengkel dan material kulit">
+      <div class="editorial-grid">
+        <article class="bench-log-card">
+          <div class="bench-log-copy">
+            <div>
+              <p class="bench-log-kicker">Catatan Meja Pengrajin</p>
+              <h2 class="bench-log-title">Waktu kerja, <em>bukan tenggat waktu.</em></h2>
+              <p class="bench-log-text">
+                Setiap tas, sepatu, dan dompet dikirim bersama kartu bernomor seri yang mencatat jenis kulit nabati,
+                nama pengrajin yang menjahitnya, serta jam kerja nyata di meja bengkel.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn-secondary-pill" data-act="open-product" data-product-id="weave-shoulder">
+                Lihat Detail Weave Shoulder →
+              </button>
+            </div>
+          </div>
+          <div class="bench-log-img">
+            <img src="./assets/craft-workshop.jpg" alt="Meja pengrajin kulit SAMAKA dengan pola kertas, kuningan solid, dan anyaman kulit" id="editorial-workshop-img">
+          </div>
+        </article>
+
+        <article class="material-card">
+          <div>
+            <p class="section-kicker">Bahasa Material</p>
+            <h2 class="section-title-serif">Studi tentang <em>serat, anyaman, dan patina.</em></h2>
+            <p class="hero-copy" style="margin-top:14px; max-width:none;">
+              Kami hanya menggunakan kulit sapi <em>full-grain</em> samak nabati (<em>vegetable-tanned</em>)
+              tanpa lapisan plastik sintetis. Seiring pemakaian, minyak alami tangan dan cahaya matahari
+              membentuk kilau patina cokelat keemasan yang unik untuk setiap pemiliknya.
+            </p>
+          </div>
+          <div class="material-stats">
+            <div>
+              <div class="stat-value tabular-nums">100%</div>
+              <div class="stat-label">Full-grain nabati</div>
+            </div>
+            <div>
+              <div class="stat-value tabular-nums">2,2 mm</div>
+              <div class="stat-label">Ketebalan rata-rata</div>
+            </div>
+            <div>
+              <div class="stat-value tabular-nums">Seumur hidup</div>
+              <div class="stat-label">Garansi jahitan</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Curated Indonesian Artisan Workshops (Borderland "Our Brands" Inspired) -->
+    <section class="workshops-section" aria-label="Mitra bengkel pengrajin kulit">
+      <div class="container">
+        <p class="section-kicker">Mitra Pengrajin Terverifikasi</p>
+        <div class="section-heading-row" style="margin-bottom:0;">
+          <h2 class="section-title-serif">Bengkel <em>Nusantara</em> di SAMAKA.</h2>
+        </div>
+        <div class="workshops-grid" id="workshops-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       VIEW 2: OTTIL-INSPIRED PRODUCT DETAIL PAGE (<main data-view="product">)
+       Exact asymmetric 11fr / 9fr sticky studio split screen, clean display
+       typography, underline-tab variants, qty stepper + full-width CTA,
+       native <details> accordions, and geometric silhouette switcher.
+       ====================================================================== -->
+  <main data-view="product" id="view-product" class="pdp-view" hidden>
+    <div class="pdp-grid">
+      <!-- Left Sticky Studio Media Column (55% on >=1000px, 1:1 on mobile) -->
+      <div class="pdp-media-col">
+        <div class="pdp-hero-frame">
+          <img
+            id="pdp-hero-img"
+            class="pdp-hero-img"
+            src="./assets/hero-weekender.jpg"
+            alt=""
+            width="1500"
+            height="1200"
+            decoding="async"
+          >
+          <div class="pdp-studio-tag" id="pdp-studio-tag">
+            <span class="pdp-studio-dot" id="pdp-studio-dot"></span>
+            <span id="pdp-studio-label">Edisi No. 0412 dari 60 • Bengkel Garut</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Scrollable Editorial Info Column (45%) -->
+      <div class="pdp-info-col">
+        <!-- 1. Back Button (Ottil ← All five pattern) -->
+        <button type="button" class="pdp-back-btn" data-act="go-home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Semua koleksi</span>
+        </button>
+
+        <!-- 2. Title & Subtitle -->
+        <h1 id="pdp-title" class="pdp-title" tabindex="-1">Erg Weekender</h1>
+        <p id="pdp-subtitle" class="pdp-subtitle">Tas perjalanan kulit nabati 45 L</p>
+        <div class="pdp-meta-inline" id="pdp-meta-inline"></div>
+
+        <!-- 3. Editorial Lead Copy -->
+        <p id="pdp-lead" class="pdp-lead"></p>
+
+        <!-- 4. Size / Edition Underline-Tab Selector (Exact Ottil aria-pressed style) -->
+        <div id="pdp-sizes" class="pdp-variant-group" role="group" aria-label="Pilih ukuran atau varian"></div>
+
+        <!-- Leather Finish / Color Selector -->
+        <div class="pdp-color-row">
+          <span class="pdp-color-label">Warna kulit: <strong id="pdp-color-name">Cognac</strong></span>
+          <div class="pdp-color-swatches" id="pdp-color-swatches" role="group" aria-label="Pilih warna kulit"></div>
+        </div>
+
+        <!-- 5. Quantity Stepper + Full-Width Primary CTA Row -->
+        <div class="pdp-buy-row">
+          <div class="qty-stepper" aria-label="Jumlah pembelian">
+            <button type="button" class="qty-btn" id="pdp-qty-dec" aria-label="Kurangi jumlah">−</button>
+            <span class="qty-count tabular-nums" id="pdp-qty-val">1</span>
+            <button type="button" class="qty-btn" id="pdp-qty-inc" aria-label="Tambah jumlah">+</button>
+          </div>
+
+          <button type="button" class="pdp-add-btn" id="pdp-add-btn">
+            <span>Tambah ke tas</span>
+            <span id="pdp-add-price" class="tabular-nums">Rp 3.850.000</span>
+          </button>
+        </div>
+
+        <!-- 6. Free-Delivery Progress Line (Exact Ottil Pattern) -->
+        <p class="pdp-ship-note" id="pdp-ship-note">Gratis ongkir untuk pesanan di atas Rp 1.500.000</p>
+
+        <!-- 7. Three Native <details> Accordions (Exact Ottil Hairline + Rotating +) -->
+        <div class="pdp-accordions">
+          <details open class="pdp-details">
+            <summary class="pdp-summary">
+              <span>Cara pemakaian &amp; perawatan</span>
+              <svg class="pdp-plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="pdp-details-body" id="pdp-acc-care"></div>
+          </details>
+
+          <details class="pdp-details">
+            <summary class="pdp-summary">
+              <span>Material &amp; spesifikasi kulit</span>
+              <svg class="pdp-plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="pdp-details-body" id="pdp-acc-materials"></div>
+          </details>
+
+          <details class="pdp-details">
+            <summary class="pdp-summary">
+              <span>Pengiriman, garansi &amp; retur</span>
+              <svg class="pdp-plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="pdp-details-body" id="pdp-acc-shipping"></div>
+          </details>
+        </div>
+
+        <!-- 8. "Karya Ikonik Lainnya" Geometric Silhouette Switcher (Ottil's "The other letters") -->
+        <div class="pdp-other-section">
+          <p class="pdp-other-heading">Karya ikonik lainnya</p>
+          <p class="pdp-other-sub">Lompat cepat ke enam bentuk utama koleksi SAMAKA.</p>
+          <div class="pdp-glyphs-row" id="pdp-glyphs-row" role="navigation" aria-label="Beralih antar karya ikonik"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Monumental Dark Espresso Footer (Ottil Giant Wordmark + Tessera Carry Elegance) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-info-grid">
+        <div>
+          <h3 class="footer-col-title">Pengiriman</h3>
+          <p class="footer-col-text">
+            Pesanan dikirim dari bengkel pengrajin dalam 2 hari kerja dengan kemasan kain katun belacu
+            dan boks kokoh. Ongkir Rp 35.000, atau gratis untuk total belanja mulai Rp 1.500.000.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Retur &amp; Garansi</h3>
+          <p class="footer-col-text">
+            Pengembalian bebas repot dalam 30 hari jika belum dipakai. Untuk jahitan, kancing, atau
+            gesper kuningan — kirim kembali ke bengkel kami untuk perbaikan gratis seumur hidup.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Perawatan Kulit</h3>
+          <p class="footer-col-text">
+            Kulit nabati penuh serat tidak menyukai kelembapan berlebih. Keringkan secara alami di ruang
+            teduh dan oleskan balsam lilin lebah tiap 6 bulan agar patina semakin hangat.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edge-to-Edge Giant SAMAKA Wordmark (Ottil Signature Footer) -->
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <svg class="footer-giant-wordmark" viewBox="0 0 1200 215" preserveAspectRatio="xMidYMid meet">
+        <text
+          x="600"
+          y="182"
+          text-anchor="middle"
+          font-family="'Cormorant Garamond', Georgia, serif"
+          font-size="232"
+          font-weight="600"
+          letter-spacing="28"
+        >SAMAKA</text>
+      </svg>
+    </div>
+
+    <div class="container footer-bottom-bar">
+      <span>© 2026 SAMAKA Leathercraft Marketplace — Kurasi Pengrajin Kulit Nusantara.</span>
+      <span>Garut • Yogyakarta • Bandung • Magetan • Solo</span>
+    </div>
+  </footer>
+
+  <!-- Ottil-Style Centered Bottom Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-text">Erg Weekender ditambahkan</span>
+    <button type="button" class="toast-action" data-act="open-bag">Buka tas</button>
+  </div>
+
+  <!-- Slide-Over Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Ottil-Inspired Slide-Over Bag Drawer -->
+  <aside class="drawer-panel" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="bag-drawer-title">Tas belanja</h2>
+      <button type="button" class="drawer-close" data-act="close-drawers" aria-label="Tutup tas belanja">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ottil Wordmark Progress Reward inside Bag -->
+    <div class="bag-progress-box">
+      <div class="bag-wordmark-big" id="bag-wordmark-big" aria-hidden="true">
+        <span data-letter="0">S</span>
+        <span data-letter="1">A</span>
+        <span data-letter="2">M</span>
+        <span data-letter="3">A</span>
+        <span data-letter="4">K</span>
+        <span data-letter="5">A</span>
+      </div>
+      <p class="bag-progress-text" id="bag-progress-text">
+        Kumpulkan 3 karya berbeda untuk bonus Gratis Leather Balm Perawatan (Rp 185.000).
+      </p>
+    </div>
+
+    <!-- Undo Bar (Exact Ottil Bag Feature) -->
+    <div class="bag-undo-bar" id="bag-undo-bar" hidden>
+      <span id="bag-undo-text">Produk dihapus dari tas.</span>
+      <button type="button" class="bag-undo-btn" id="bag-undo-btn">Urungkan</button>
+    </div>
+
+    <div class="drawer-body" id="bag-items-container"></div>
+
+    <div class="drawer-footer">
+      <div class="bag-summary-rows">
+        <div class="bag-summary-row">
+          <span>Produk</span>
+          <span id="bag-subtotal" class="tabular-nums">Rp 0</span>
+        </div>
+        <div class="bag-summary-row is-bonus" id="bag-bonus-row" hidden>
+          <span>Bonus Leather Balm Perawatan</span>
+          <span>Gratis</span>
+        </div>
+        <div class="bag-summary-row">
+          <span>Pengiriman</span>
+          <span id="bag-shipping" class="tabular-nums">Rp 0</span>
+        </div>
+      </div>
+      <p class="bag-ship-hint" id="bag-ship-hint"></p>
+
+      <div class="bag-total-row">
+        <span>Total</span>
+        <span id="bag-total" class="tabular-nums">Rp 0</span>
+      </div>
+
+      <button type="button" class="bag-checkout-btn" id="bag-checkout-btn" disabled>
+        <span>Buat pesanan</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <aside class="drawer-panel" id="wishlist-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="wishlist-drawer-title">Disimpan</h2>
+      <button type="button" class="drawer-close" data-act="close-drawers" aria-label="Tutup daftar simpan">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-container"></div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="checkout-modal-title">Selesaikan Pesanan</h2>
+        <button type="button" class="drawer-close" id="checkout-close-btn" aria-label="Tutup checkout">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="form-grid">
+        <div class="form-field">
+          <label for="co-name">Nama lengkap penerima</label>
+          <input type="text" id="co-name" required placeholder="Contoh: Ardi Pratama">
+        </div>
+        <div class="form-field">
+          <label for="co-phone">Nomor WhatsApp</label>
+          <input type="tel" id="co-phone" required placeholder="0812-3456-7890">
+        </div>
+        <div class="form-field">
+          <label for="co-address">Alamat pengiriman lengkap</label>
+          <input type="text" id="co-address" required placeholder="Jl. Kemang Raya No. 18, Jakarta Selatan">
+        </div>
+        <div class="form-field">
+          <label for="co-payment">Metode pembayaran</label>
+          <select id="co-payment">
+            <option value="QRIS Instan">QRIS Instan</option>
+            <option value="Virtual Account BCA / Mandiri / BNI">Virtual Account (BCA / Mandiri / BNI)</option>
+            <option value="Kartu Kredit / Debit">Kartu Kredit / Debit (Cicilan 0%)</option>
+          </select>
+        </div>
+
+        <div class="bag-total-row" style="margin-top:6px;">
+          <span>Total dibayar</span>
+          <span id="co-total" class="tabular-nums">Rp 0</span>
+        </div>
+
+        <button type="submit" class="bag-checkout-btn" style="margin-top:8px;">
+          <span>Konfirmasi &amp; Bayar</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div id="checkout-success" class="order-success-box" hidden>
+        <div class="success-check" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 style="font-family:var(--t-font-serif); font-size:30px; margin:0 0 6px;">Pesanan diterima!</h3>
+        <p style="color:var(--t-muted); margin:0 0 12px; font-size:14.5px;">
+          Pengrajin kami segera menyiapkan kartu bernomor seri dan kemasan belacu untuk karya Anda.
+        </p>
+        <div class="order-code" id="co-order-code">SMK-2026-0412</div>
+        <div style="margin-top:24px;">
+          <button type="button" class="btn-primary-pill" id="co-done-btn">Kembali ke Marketplace</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
